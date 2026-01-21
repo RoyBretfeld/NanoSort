@@ -1,0 +1,2 @@
+Test file: notizen.txt
+Created for Smart Organizer demo.

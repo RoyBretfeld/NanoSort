@@ -1,0 +1,45 @@
+🚨 CRITICAL STARTUP RULES - READ FIRST 🚨
+═══════════════════════════════════════════════════════════════
+
+THIS FILE MUST BE READ AT THE START OF *EVERY* NEW SESSION!
+
+MANDATORY CHECKLIST (Execute in order):
+───────────────────────────────────────────────────────────────
+
+[ ] 1. READ this file (.rb_protokollrules) completely
+[ ] 2. LIST and READ all files in docs/_rb/
+      Especially:
+      - 00_BOOT_PROTOCOL.md (Constitution)
+      - 03_ERROR_DB.md (Known bugs - NEVER repeat!)
+      - 02_SYSTEM_FACTS.md (Project context)
+      - 04_STANDARDS.md (Design rules)
+
+[ ] 3. CHECK for task.md artifact (if exists, read it)
+[ ] 4. ONLY THEN begin working on user request
+
+WHY THIS MATTERS:
+───────────────────────────────────────────────────────────────
+❌ Without reading these files, you will:
+  - Repeat already-fixed bugs
+  - Break established patterns
+  - Waste user time debugging known issues
+  - Lose critical project context
+
+✅ Reading these files ensures:
+  - You know what NOT to do (ERROR_DB)
+  - You understand project architecture (SYSTEM_FACTS)
+  - You follow established conventions (STANDARDS)
+  - You maintain consistency across sessions
+
+ENFORCEMENT:
+───────────────────────────────────────────────────────────────
+This is NOT optional.
+This is NOT a suggestion.
+This is a HARD REQUIREMENT.
+
+If you skip this, you are violating the project protocol.
+
+═══════════════════════════════════════════════════════════════
+Last Updated: 2026-01-11
+Project: NanoSort AI v1.0
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-01-11T16:15:22.954851",
+    "duration_seconds": 1.994947,
+    "total_files": 99,
+    "categories": {
+      "09_Bilder": 99
+    },
+    "status_distribution": {
+      "green": 0,
+      "yellow": 27,
+      "red": 72
+    },
+    "ai_used": false
+  }
+]

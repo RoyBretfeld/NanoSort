@@ -1,0 +1,12 @@
+# Intelligent Disk Manager v1.0 - Dependencies
+
+# Core
+psutil>=5.9.0              # Hardware info (CPU, RAM, Disk)
+
+# GUI
+customtkinter>=5.2.0       # Modern Tkinter UI
+Pillow>=10.0.0             # Image support
+
+# Future (Phase 2)
+# openai>=1.0.0            # GPT-4o-mini for Organizer
+requests>=2.31.0         # LLM Scanner (OpenRouter, etc.)

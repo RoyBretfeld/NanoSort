@@ -1,0 +1,86 @@
+==================================================
+ 🧹 FESTPLATTEN RÄUMER - CLEANUP MANIFEST
+ Datum: 10.01.2026 20:09:10
+ Quelle: E:\_____1111____Projekte-Programmierung\Antigravity\NanoSort AI v1.0\TEST_GROUND_TRUTH
+==================================================
+
+Verschobene Dateien (75):
+--------------------------------------------------
+1720081026064.jpg           ->  09_Bilder\2026\1720081026064.jpg
+holiday_2015.png            ->  09_Bilder\2015\holiday_2015.png
+holiday_2018.png            ->  09_Bilder\2018\holiday_2018.png
+holiday_2021.png            ->  09_Bilder\2021\holiday_2021.png
+holiday_2024.png            ->  09_Bilder\2024\holiday_2024.png
+holiday_2026.png            ->  09_Bilder\2026\holiday_2026.png
+IMG_0445.JPG                ->  09_Bilder\2016\IMG_0445.JPG
+IMG_20160514_110128.jpg     ->  09_Bilder\2016\IMG_20160514_110128.jpg
+IMG_20160514_110150.jpg     ->  09_Bilder\2016\IMG_20160514_110150.jpg
+IMG_20160514_110201.jpg     ->  09_Bilder\2016\IMG_20160514_110201.jpg
+IMG_20160514_110206.jpg     ->  09_Bilder\2016\IMG_20160514_110206.jpg
+IMG_20160514_110212.jpg     ->  09_Bilder\2016\IMG_20160514_110212.jpg
+IMG_20160515_011546.jpg     ->  09_Bilder\2016\IMG_20160515_011546.jpg
+IMG_20160515_011552.jpg     ->  09_Bilder\2016\IMG_20160515_011552.jpg
+IMG_20160515_011559.jpg     ->  09_Bilder\2016\IMG_20160515_011559.jpg
+IMG_20160515_011604.jpg     ->  09_Bilder\2016\IMG_20160515_011604.jpg
+IMG_20160515_011611.jpg     ->  09_Bilder\2016\IMG_20160515_011611.jpg
+IMG_20160515_011616.jpg     ->  09_Bilder\2016\IMG_20160515_011616.jpg
+IMG_20160515_011640.jpg     ->  09_Bilder\2016\IMG_20160515_011640.jpg
+IMG_20160515_011645.jpg     ->  09_Bilder\2016\IMG_20160515_011645.jpg
+IMG_20160515_011650.jpg     ->  09_Bilder\2016\IMG_20160515_011650.jpg
+IMG_20160515_011654.jpg     ->  09_Bilder\2016\IMG_20160515_011654.jpg
+IMG_20160615_133628.jpg     ->  09_Bilder\2016\IMG_20160615_133628.jpg
+IMG_20160615_133635.jpg     ->  09_Bilder\2016\IMG_20160615_133635.jpg
+IMG_20160615_133641.jpg     ->  09_Bilder\2016\IMG_20160615_133641.jpg
+IMG_20160615_133656.jpg     ->  09_Bilder\2016\IMG_20160615_133656.jpg
+IMG_20160717_194506.jpg     ->  09_Bilder\2016\IMG_20160717_194506.jpg
+IMG_20160717_194510.jpg     ->  09_Bilder\2016\IMG_20160717_194510.jpg
+IMG_20160801_163609.jpg     ->  09_Bilder\2016\IMG_20160801_163609.jpg
+IMG_20160904_170110.jpg     ->  09_Bilder\2016\IMG_20160904_170110.jpg
+IMG_20170509_205151.jpg     ->  09_Bilder\2017\IMG_20170509_205151.jpg
+IMG_20170509_205155.jpg     ->  09_Bilder\2017\IMG_20170509_205155.jpg
+IMG_20170509_205158.jpg     ->  09_Bilder\2017\IMG_20170509_205158.jpg
+IMG_20170509_205237.jpg     ->  09_Bilder\2017\IMG_20170509_205237.jpg
+IMG_20170509_205240.jpg     ->  09_Bilder\2017\IMG_20170509_205240.jpg
+IMG_20170509_205253.jpg     ->  09_Bilder\2017\IMG_20170509_205253.jpg
+IMG_20170509_205401.jpg     ->  09_Bilder\2017\IMG_20170509_205401.jpg
+IMG_20171112_192240.jpg     ->  09_Bilder\2017\IMG_20171112_192240.jpg
+IMG_20171112_192242.jpg     ->  09_Bilder\2017\IMG_20171112_192242.jpg
+IMG_20171112_192359.jpg     ->  09_Bilder\2017\IMG_20171112_192359.jpg
+IMG_20171112_192403.jpg     ->  09_Bilder\2017\IMG_20171112_192403.jpg
+IMG_20171112_192406_1.jpg   ->  09_Bilder\2017\IMG_20171112_192406_1.jpg
+IMG_20171112_192408.jpg     ->  09_Bilder\2017\IMG_20171112_192408.jpg
+IMG_20171112_192410.jpg     ->  09_Bilder\2017\IMG_20171112_192410.jpg
+IMG_20171112_192454.jpg     ->  09_Bilder\2017\IMG_20171112_192454.jpg
+IMG_20171112_192501.jpg     ->  09_Bilder\2017\IMG_20171112_192501.jpg
+IMG_20171112_192511.jpg     ->  09_Bilder\2017\IMG_20171112_192511.jpg
+IMG_20171112_192515.jpg     ->  09_Bilder\2017\IMG_20171112_192515.jpg
+IMG_20171114_154058.jpg     ->  09_Bilder\2017\IMG_20171114_154058.jpg
+IMG_20171114_154120.jpg     ->  09_Bilder\2017\IMG_20171114_154120.jpg
+IMG_20171114_154133.jpg     ->  09_Bilder\2017\IMG_20171114_154133.jpg
+IMG_20171123_150714.jpg     ->  09_Bilder\2017\IMG_20171123_150714.jpg
+IMG_20171123_150720.jpg     ->  09_Bilder\2017\IMG_20171123_150720.jpg
+IMG_20171230_114945.jpg     ->  09_Bilder\2017\IMG_20171230_114945.jpg
+IMG_20180109_154449.jpg     ->  09_Bilder\2018\IMG_20180109_154449.jpg
+IMG_20180109_154517.jpg     ->  09_Bilder\2018\IMG_20180109_154517.jpg
+IMG_20180331_151344.jpg     ->  09_Bilder\2018\IMG_20180331_151344.jpg
+IMG_20180331_151355.jpg     ->  09_Bilder\2018\IMG_20180331_151355.jpg
+IMG_20180331_151405.jpg     ->  09_Bilder\2018\IMG_20180331_151405.jpg
+IMG_20180331_160029.jpg     ->  09_Bilder\2018\IMG_20180331_160029.jpg
+IMG_20180331_160039.jpg     ->  09_Bilder\2018\IMG_20180331_160039.jpg
+IMG_20180331_160230.jpg     ->  09_Bilder\2018\IMG_20180331_160230.jpg
+IMG_20180406_211921.jpg     ->  09_Bilder\2018\IMG_20180406_211921.jpg
+invoice_2024.pdf            ->  01_Dokumente\invoice_2024.pdf
+movie.mp4                   ->  08_Video\movie.mp4
+Oma+Roy.jpg                 ->  09_Bilder\2026\Oma+Roy.jpg
+photo_from_2015.jpg         ->  09_Bilder\2015\photo_from_2015.jpg
+photo_from_2018.jpg         ->  09_Bilder\2018\photo_from_2018.jpg
+photo_from_2021.jpg         ->  09_Bilder\2021\photo_from_2021.jpg
+photo_from_2024.jpg         ->  09_Bilder\2024\photo_from_2024.jpg
+photo_from_2026.jpg         ->  09_Bilder\2026\photo_from_2026.jpg
+Roy-Ferienlager.jpg         ->  09_Bilder\2026\Roy-Ferienlager.jpg
+setup.exe                   ->  04_Software\setup.exe
+song.mp3                    ->  07_Audio\song.mp3
+Zoobild.jpg                 ->  09_Bilder\2026\Zoobild.jpg
+
+==================================================
+ENDE DES BERICHTS
