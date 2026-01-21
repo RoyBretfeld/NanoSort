@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from typing import Dict, List
 from datetime import datetime
+from PIL import Image
 
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -135,38 +136,84 @@ class BatchTester:
         
         return metrics
     
+    def _check_corners_whitespace(self, img: Image.Image, threshold: int = 250) -> bool:
+        """Helper to check if all corners are nearly white."""
+        try:
+            w, h = img.size
+            corners = [
+                img.getpixel((0, 0)),
+                img.getpixel((w-1, 0)),
+                img.getpixel((0, h-1)),
+                img.getpixel((w-1, h-1))
+            ]
+            for c in corners:
+                # Handle RGB or RGBA
+                if isinstance(c, tuple):
+                    r, g, b = c[:3]
+                else:
+                    r = g = b = c
+                if r < threshold or g < threshold or b < threshold:
+                    return False
+            return True
+        except Exception:
+            return False
+
     def _analyze_image(self, img_path: Path) -> str:
-        """Analyze image with Moondream."""
+        """
+        Uses Moondream as feature extractor and applies the v3.0 scoring formula.
+        """
         if not self.scanner:
             return "Unsicher"
             
+        import json
+        import re
+            
         prompt = (
-            "Analyze the intent of this image. "
-            "Is the main purpose to show a specific OBJECT (e.g., for selling, catalog, toy, tool, item) "
-            "or is it a SCENE/MEMORY (e.g., people, vacation, landscape, selfie, random snapshot)? "
-            "\n"
-            "Key distinction: "
-            "- If it focuses on a single object (even with bad lighting or messy background) -> 'Produkt' "
-            "- If it focuses on people, events, or general surroundings -> 'Privat' "
-            "\n"
-            "Answer ONLY with 'Produkt' or 'Privat'."
+            "Analyze this image and return ONLY a JSON object with these metrics:\n"
+            "{\n"
+            "  \"isolation\": <int 1-10, how much is the object the single clear focus?>,\n"
+            "  \"clarity\": <int 1-10, how clean/neutral is the background?>,\n"
+            "  \"people\": <int 0 or 1, are any humans or faces visible?>,\n"
+            "  \"intent\": <string, short description like 'commercial' or 'snapshot'>\n"
+            "}"
         )
         
         try:
-            # Call Moondream via Ollama
-            result = self.scanner.vision_query(prompt, str(img_path), model="moondream")
+            raw_result = self.scanner.vision_query(prompt, str(img_path), model="moondream")
+            if not raw_result: return "Unsicher"
             
-            print(f"  🧠 RAW OUTPUT: '{result}'")  # DEBUG
-            
-            if result:
-                res_clean = result.strip().lower()
-                if "produkt" in res_clean or "product" in res_clean: return "Produkt"
-                if "privat" in res_clean or "private" in res_clean or "lifestyle" in res_clean: return "Privat"
+            # Extract JSON
+            json_match = re.search(r'\{.*\}', raw_result, re.DOTALL)
+            if json_match:
+                data = json.loads(json_match.group(0))
                 
+                isolation = int(data.get("isolation", 5))
+                clarity = int(data.get("clarity", 5))
+                people = int(data.get("people", 0))
+                
+                # Corner Logic
+                corner_bonus = 0
+                try:
+                    with Image.open(img_path) as img:
+                        if self._check_corners_whitespace(img):
+                            corner_bonus = 20
+                except Exception:
+                    pass
+                
+                # Formula (v3.0)
+                commercial_score = (isolation * 4) + (clarity * 4) + corner_bonus - (people * 100)
+                
+                print(f"  🧠 AI Score: I={isolation}, C={clarity}, P={people}, W={corner_bonus} -> CS={commercial_score}")
+                
+                if commercial_score > 50:
+                    return "Produkt"
+                else:
+                    return "Privat"
+                    
             return "Unsicher"
             
         except Exception as e:
-            print(f"  ⚠️ Vision Query Error: {e}")
+            print(f"  ⚠️ Scoring Engine Error: {e}")
             return "Unsicher"
     
     def _calculate_metrics(self, results: Dict) -> Dict:

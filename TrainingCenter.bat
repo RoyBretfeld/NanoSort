@@ -23,6 +23,7 @@ echo   [4] ULTRA         (500 Bilder - Zeit mitbringen!)
 echo.
 echo   [5] Endurance 5x  (5 Runden je 50 Bilder = 250 Total)
 echo   [6] Endurance 10x (10 Runden je 50 Bilder = 500 Total)
+echo   [7] ULTIMATE      (1000 Bilder - Maximum Data!)
 echo.
 echo   [0] Beenden
 echo.
@@ -34,6 +35,7 @@ if "%choice%"=="3" goto TEST100
 if "%choice%"=="4" goto TEST500
 if "%choice%"=="5" goto LOOP5
 if "%choice%"=="6" goto LOOP10
+if "%choice%"=="7" goto TEST1000
 if "%choice%"=="0" goto END
 
 echo Ungueltige Eingabe.
@@ -79,6 +81,14 @@ goto MENU
 cls
 echo Starte 10 Runden a 50 Bilder...
 python scripts/batch_tester.py --batch-size 50 --loops 10
+pause
+cls
+goto MENU
+
+:TEST1000
+cls
+echo Starte ULTIMATE Test (1000 Bilder)...
+python scripts/batch_tester.py --batch-size 1000
 pause
 cls
 goto MENU

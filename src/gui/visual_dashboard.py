@@ -313,15 +313,22 @@ class VisualDashboardFrame(ctk.CTkFrame):
         )
 
     def _on_scan(self, max_files=None):
+        # STOP LOGIC
+        if hasattr(self, 'is_scanning') and self.is_scanning:
+            self.organizer.stop()
+            self.scan_btn.configure(text="🛑 STOPPING...", state="disabled")
+            return
+
         path = self.path_entry.get()
         if not path:
             return
             
         use_ai = bool(self.ai_checkbox.get())
-        scan_msg = "SCANNE..." if not max_files else f"99-TEST..."
+        scan_msg = "🛑 STOP" # Button becomes Stop button
         logger.info(f"Visual Scan started for: {path} (AI: {use_ai}, Limit: {max_files})")
         
-        self.scan_btn.configure(state="disabled", text=scan_msg)
+        self.is_scanning = True
+        self.scan_btn.configure(state="normal", text=scan_msg, fg_color="#c0392b", hover_color="#e74c3c")
         self.test_99_btn.configure(state="disabled")
         self.update() 
         
@@ -332,20 +339,101 @@ class VisualDashboardFrame(ctk.CTkFrame):
             # Callback function for live logs and UI updates
             def live_log(msg):
                 self._log_to_monitor(msg)
-                # Show subtle progress in canvas
-                if "🤖" in msg or "Scanne:" in msg:
+                
+                # Visual Feedback on Canvas
+                if "Scanne:" in msg:
+                    filename = msg.replace("🔍 Scanne: ", "").replace("...", "")
+                    
                     self.canvas.delete("scan_info")
                     w = self.canvas.winfo_width() or 1000
                     h = self.canvas.winfo_height() or 600
-                    # Remove initial placeholder if still there
+                    
+                    # Remove initial placeholder
                     self.canvas.delete("initial_hint")
+                    
+                    # 1. Central Spinner Text
                     self.canvas.create_text(
-                        w/2, h/2, 
-                        text=f"⏳ {msg}", 
-                        fill="#7FA8CC", 
-                        font=("Arial", 14, "italic"),
+                        w/2, h/2 - 40, 
+                        text="🔍 SCAN LÄUFT...", 
+                        fill="#E1BE6A", 
+                        font=("Arial", 24, "bold"),
                         tags="scan_info"
                     )
+                    
+                    # 2. Show current file being scanned (animated look)
+                    # Shift previous items down (simple visualization)
+                    
+                    # File Icon (Center)
+                    try:
+                        icon = IconGenerator.create_file_icon(filename, width=80, height=100)
+                        # We must cache this icon or it vanishes
+                        if not hasattr(self, '_scan_icon_cache'): self._scan_icon_cache = []
+                        self._scan_icon_cache.append(icon)
+                        if len(self._scan_icon_cache) > 5: self._scan_icon_cache.pop(0)
+                        
+                        self.canvas.create_image(
+                            w/2 - 40, h/2, 
+                            image=icon, 
+                            anchor="nw", 
+                            tags="scan_info"
+                        )
+                    except: pass
+                    
+                    # File Name
+                    self.canvas.create_text(
+                        w/2, h/2 + 120, 
+                        text=filename, 
+                        fill="#FFFFFF", 
+                        font=("Consolas", 14),
+                        tags="scan_info"
+                    )
+                    
+                    
+                    # STOP BUTTON (Clickable Rectangle on Canvas)
+                    stop_btn_w, stop_btn_h = 200, 50
+                    stop_x1 = w/2 - stop_btn_w/2
+                    stop_y1 = h/2 + 140
+                    stop_x2 = stop_x1 + stop_btn_w
+                    stop_y2 = stop_y1 + stop_btn_h
+                    
+                    self.canvas.create_rectangle(
+                        stop_x1, stop_y1, stop_x2, stop_y2,
+                        fill="#c0392b", outline="#e74c3c", width=2,
+                        tags=("scan_info", "stop_btn")
+                    )
+                    self.canvas.create_text(
+                        w/2, stop_y1 + stop_btn_h/2,
+                        text="🛑 STOP",
+                        fill="white",
+                        font=("Arial", 18, "bold"),
+                        tags=("scan_info", "stop_btn")
+                    )
+                    
+                    # Make it clickable
+                    def on_stop_click(event):
+                        self.organizer.stop()
+                        self.canvas.delete("stop_btn")
+                        self.canvas.create_text(
+                            w/2, h/2 + 165,
+                            text="⏳ Stoppe...",
+                            fill="#e67e22",
+                            font=("Arial", 14),
+                            tags="scan_info"
+                        )
+                    
+                    self.canvas.tag_bind("stop_btn", "<Button-1>", on_stop_click)
+
+                elif "🤖" in msg:
+                    # AI Status Update
+                    self.canvas.delete("ai_status")
+                    self.canvas.create_text(
+                        w/2, h/2 + 200,
+                        text=msg,
+                        fill="#9b59b6", # Purple for AI
+                        font=("Arial", 12, "italic"),
+                        tags=("scan_info", "ai_status")
+                    )
+
                 self.update() # Force UI update inclusive canvas
             
             self.plan_data = self.organizer.scan_and_plan(path, use_ai=use_ai, max_files=max_files, log_callback=live_log)
@@ -362,7 +450,8 @@ class VisualDashboardFrame(ctk.CTkFrame):
                 self._log_to_monitor("--- SCAN ABGESCHLOSSEN: Keine Dateien ---")
                 
         finally:
-            self.scan_btn.configure(state="normal", text="🔍 ORDNER SCANNEN")
+            self.is_scanning = False
+            self.scan_btn.configure(state="normal", text="🔍 ORDNER SCANNEN", fg_color="#1f6aa5", hover_color="#144870")
             self.test_99_btn.configure(state="normal")
 
     def _on_clean_names(self):
@@ -891,6 +980,15 @@ class VisualDashboardFrame(ctk.CTkFrame):
                                             command=lambda p=path_obj, c=card: self._rotate_image(p, c, -90))
                     btn_rot_r.pack(side="left", padx=1)
                     
+                    # IGNORE (Remove from Plan)
+                    btn_ignore = ctk.CTkButton(rot_box, text="❌", width=24, height=24, fg_color="#c0392b", hover_color="#e74c3c",
+                                             command=lambda p=f_path, c=card: self._ignore_file(p, c))
+                    btn_ignore.pack(side="left", padx=(5, 0))
+                    
+                    # Add Tooltip for Ignore
+                    from CTkToolTip import CTkToolTip
+                    CTkToolTip(btn_ignore, message="Vom Plan entfernen (Nicht löschen)")
+                    
                     col_heights[col_idx] += 1
                     
                     # --- COMPACT BUTTONS (Grid 4x2) ---
@@ -1047,6 +1145,34 @@ class VisualDashboardFrame(ctk.CTkFrame):
             ctk.CTkButton(btn_container, text=label, fg_color=color, font=("Arial", 14, "bold"), 
                           height=40, width=120,
                           command=lambda c=cat: move_and_close(c)).pack(side="left", padx=5)
+
+    def _ignore_file(self, rel_path_str: str, card_widget):
+        """Removes a file from the active plan (Ignore)."""
+        try:
+             removed = False
+             if self.plan_data:
+                 if rel_path_str in self.plan_data.get("files", []):
+                     self.plan_data["files"].remove(rel_path_str)
+                     removed = True
+                 if rel_path_str in self.plan_data.get("mapping", {}):
+                     del self.plan_data["mapping"][rel_path_str]
+             
+             # Remove UI card
+             if card_widget:
+                 card_widget.destroy()
+                 
+             # Update global action button
+             count = len(self.plan_data.get("files", [])) if self.plan_data else 0
+             if count > 0:
+                 self.action_btn.configure(text=f"🚀 {count} DATEIEN JETZT VERTEILEN")
+             else:
+                 self.action_btn.configure(text="✅ ALLES SORTIERT (ODER IGNORIERT)", state="disabled")
+                 
+             if removed:
+                 logger.info(f"Ignored/Removed from plan: {rel_path_str}")
+
+        except Exception as e:
+            logger.error(f"Error ignoring file: {e}")
 
     def _quick_move(self, file_path: Path, card_widget, sub_category, base_target_category):
         """

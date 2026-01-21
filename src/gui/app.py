@@ -189,6 +189,10 @@ class DiskManagerApp(ctk.CTk):
         
         # Bind tab change event
         self.tabview.configure(command=self._on_tab_changed)
+        
+        # Set default tab to Organizer
+        self.tabview.set("📁 ORDNUNGS-MODUS")
+        self._on_tab_changed()
     
     def _create_cleaning_tab(self):
         """Create content for cleaning mode tab."""
@@ -680,7 +684,7 @@ class DiskManagerApp(ctk.CTk):
             
             disk_label = ctk.CTkLabel(
                 header_frame,
-                text=f"{disk.device} ({disk.mountpoint})",
+                text=f"💾 {disk.mountpoint}",
                 font=ctk.CTkFont(size=13, weight="bold"),
                 anchor="w"
             )
@@ -810,8 +814,9 @@ class DiskManagerApp(ctk.CTk):
     
     def _update_module_status(self, module_name: str, status: str):
         """Update module status label."""
-        if module_name in self.module_cards:
-            self.module_cards[module_name]['status_label'].configure(text=status)
+        cleaner = self.cleaners.get(module_name)
+        if cleaner and hasattr(cleaner, 'status_label'):
+            cleaner.status_label.configure(text=status)
     
     def _scan_complete(self):
         """Called when scan is complete."""

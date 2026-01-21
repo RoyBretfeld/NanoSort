@@ -57,11 +57,16 @@ class SmartOrganizer:
         """Inject LLMScanner instance."""
         self.scanner = scanner
 
+    def stop(self):
+        """Signals the scanner to stop."""
+        self.stop_requested = True
+
     def scan_and_plan(self, source_path_str: str, use_ai: bool = False, max_files: int = None, log_callback=None) -> Dict[str, object]:
         """
         Analyzes the source folder RECURSIVELY and creates a virtual organization plan.
         Ignored folders: The target folders themselves (e.g. 01_Dokumente).
         """
+        self.stop_requested = False
         source_path = Path(source_path_str)
         found_files = []
         file_mapping = {}
@@ -79,6 +84,11 @@ class SmartOrganizer:
         try:
             file_count = 0
             for item in source_path.rglob("*"):
+                if self.stop_requested:
+                    self.logger.info("Scan manually stopped by user.")
+                    if log_callback: log_callback("🛑 SCAN VOM USER GESTOPPT.")
+                    break
+
                 if max_files and file_count >= max_files:
                     self.logger.info(f"Scan limit reached: {max_files} files.")
                     break
@@ -348,27 +358,61 @@ class SmartOrganizer:
 
     def _analyze_image_vision(self, file_path: Path) -> str:
         """
-        Uses Moondream Vision Model to classify the image content.
+        Uses Moondream Vision Model as a feature extractor.
+        Applies a mathematical scoring formula to decide between Produkt and Privat.
         """
         if not self.scanner: return None
+        import json
+        import re
         
         prompt = (
-            "Is this a product photo (like a catalog item, wooden toy, object on white background) "
-            "or a private/lifestyle photo (people, landscape, vacation)? "
-            "Answer ONLY with 'Produkt' or 'Privat'."
+            "Analyze this image and return ONLY a JSON object with these metrics:\n"
+            "{\n"
+            "  \"isolation\": <int 1-10, how much is the object the single clear focus?>,\n"
+            "  \"clarity\": <int 1-10, how clean/neutral is the background?>,\n"
+            "  \"people\": <int 0 or 1, are any humans or faces visible?>,\n"
+            "  \"intent\": <string, short description like 'commercial' or 'snapshot'>\n"
+            "}"
         )
         
-        # We need a special query for vision models in Ollama (sending image)
-        # Assuming the scanner has a vision_query method
         try:
-             # If scanner doesn't have it, we'll need to add it or use standard query with base64
-             result = self.scanner.vision_query(prompt, str(file_path), model="moondream")
-             if result:
-                 res_clean = result.strip().lower()
-                 if "produkt" in res_clean or "product" in res_clean: return "Produkt"
-                 if "privat" in res_clean or "private" in res_clean or "lifestyle" in res_clean: return "Privat"
-        except Exception:
-             pass
+            raw_result = self.scanner.vision_query(prompt, str(file_path), model="moondream")
+            if not raw_result: return None
+            
+            # Extract JSON from potential markdown/text wrapper
+            json_match = re.search(r'\{.*\}', raw_result, re.DOTALL)
+            if json_match:
+                data = json.loads(json_match.group(0))
+                
+                # Extract Features
+                isolation = int(data.get("isolation", 5))
+                clarity = int(data.get("clarity", 5))
+                people = int(data.get("people", 0))
+                
+                # Calculate Hard-Logic Bonus: Corner Whitespace
+                corner_bonus = 0
+                try:
+                    with Image.open(file_path) as img:
+                        if self._check_corners_whitespace(img):
+                            corner_bonus = 20 # Massive boost for product photography
+                except Exception:
+                    pass
+                
+                # THE FORMULA (v3.0)
+                # Max potential: (10*4) + (10*4) + 20 = 100
+                # Min potential: (1*4) + (1*4) + 0 - 100 = -92
+                commercial_score = (isolation * 4) + (clarity * 4) + corner_bonus - (people * 100)
+                
+                logger.info(f"AI Scoring for {file_path.name}: I={isolation}, C={clarity}, P={people}, W={corner_bonus} -> CS={commercial_score}")
+                
+                if commercial_score > 50:
+                    return "Produkt"
+                else:
+                    return "Privat"
+                    
+        except Exception as e:
+            logger.error(f"Scoring Engine Error: {e}")
+            
         return None
 
     def _get_image_metadata(self, file_path: Path) -> Dict[str, object]:
